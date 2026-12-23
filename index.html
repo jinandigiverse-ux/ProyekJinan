@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8fbf55">
+  <title>Belajar Bahasa Indonesia — PAUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="homeBtn" class="pill-btn" aria-label="Kembali ke beranda">🏠 <span>Beranda</span></button>
+    <h1 class="brand">Belajar Bahasa Indonesia</h1>
+    <button id="soundBtn" class="pill-btn" aria-label="Nyalakan atau matikan suara">🔊 <span>Suara</span></button>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="hero-face" aria-hidden="true">👋</div>
+        <h2>Halo, teman-teman!</h2>
+        <p>Ayo belajar bahasa Indonesia bersama-sama. Pilih permainan di bawah ini.</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card menu-blue" data-go="letters">
+          <span class="menu-icon" aria-hidden="true">🔤</span>
+          <span class="menu-title">Kenali Huruf</span>
+          <span class="menu-desc">A sampai Z</span>
+        </button>
+        <button class="menu-card menu-green" data-go="syllables">
+          <span class="menu-icon" aria-hidden="true">🔡</span>
+          <span class="menu-title">Suku Kata</span>
+          <span class="menu-desc">ba, bi, bu</span>
+        </button>
+        <button class="menu-card menu-pink" data-go="words">
+          <span class="menu-icon" aria-hidden="true">🖼️</span>
+          <span class="menu-title">Kenali Kata</span>
+          <span class="menu-desc">Kata sehari-hari</span>
+        </button>
+        <button class="menu-card menu-orange" data-go="quiz">
+          <span class="menu-icon" aria-hidden="true">🎯</span>
+          <span class="menu-title">Ayo Kuis</span>
+          <span class="menu-desc">Tebak gambar</span>
+        </button>
+        <button class="menu-card menu-purple" data-go="songs">
+          <span class="menu-icon" aria-hidden="true">🎵</span>
+          <span class="menu-title">Nyanyi Yuk</span>
+          <span class="menu-desc">Lagu anak</span>
+        </button>
+        <button class="menu-card menu-teal" data-go="riddles">
+          <span class="menu-icon" aria-hidden="true">🤔</span>
+          <span class="menu-title">Tebak-tebakan</span>
+          <span class="menu-desc">Teka-teki seru</span>
+        </button>
+        <button class="menu-card menu-blue" data-go="puzzle">
+          <span class="menu-icon" aria-hidden="true">🧩</span>
+          <span class="menu-title">Puzzle</span>
+          <span class="menu-desc">Susun gambar</span>
+        </button>
+        <button class="menu-card menu-olive" data-go="harakat">
+          <span class="menu-icon arabic" aria-hidden="true">اَ</span>
+          <span class="menu-title">Mari Kenali Harakat</span>
+          <span class="menu-desc">Fathah, kasrah, dammah</span>
+        </button>
+        <button class="menu-card menu-berry" data-go="tulisbaca">
+          <span class="menu-icon" aria-hidden="true">✍️</span>
+          <span class="menu-title">Tulis &amp; Baca</span>
+          <span class="menu-desc">Menulis dan membaca</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- KENALI HURUF -->
+    <section id="screen-letters" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🔤</span>
+        <div>
+          <h2>Kenali Huruf</h2>
+          <p>Sentuh huruf. Dengarkan bunyinya.</p>
+        </div>
+      </div>
+      <div id="letterGrid" class="letter-grid"></div>
+    </section>
+
+    <!-- SUKU KATA -->
+    <section id="screen-syllables" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🔡</span>
+        <div>
+          <h2>Suku Kata</h2>
+          <p>Sentuh suku kata. Dengarkan bunyinya.</p>
+        </div>
+      </div>
+      <div id="syllableList" class="syllable-list"></div>
+    </section>
+
+    <!-- KENALI KATA -->
+    <section id="screen-words" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🖼️</span>
+        <div>
+          <h2>Kenali Kata</h2>
+          <p>Sentuh gambar. Dengarkan namanya.</p>
+        </div>
+      </div>
+      <div id="wordGrid" class="word-grid"></div>
+    </section>
+
+    <!-- NYANYI YUK -->
+    <section id="screen-songs" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🎵</span>
+        <div>
+          <h2>Nyanyi Yuk</h2>
+          <p>Sentuh judul lagu. Lalu nyanyi bersama!</p>
+        </div>
+      </div>
+
+      <div id="songChips" class="song-chips"></div>
+
+      <div class="song-board">
+        <div id="songEmoji" class="song-emoji" aria-hidden="true">🎈</div>
+        <h3 id="songTitle" class="song-title">Balonku</h3>
+        <div id="songLyrics" class="song-lyrics"></div>
+        <div class="song-controls">
+          <button id="songPlayBtn" class="listen-btn">▶ Putar lagu</button>
+          <button id="songStopBtn" class="listen-btn ghost-btn">⏹ Berhenti</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="screen-quiz" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🎯</span>
+        <div>
+          <h2>Ayo Kuis</h2>
+          <p id="quizProgress">Soal 1 dari 10</p>
+        </div>
+      </div>
+
+      <div class="quiz-board">
+        <div class="quiz-stars" id="quizStars" aria-label="Bintang"></div>
+        <button id="repeatBtn" class="listen-btn">🔊 Dengar lagi</button>
+        <p class="quiz-question" id="quizQuestion">Mana gambar ...?</p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      </div>
+
+      <div id="quizResult" class="quiz-result hidden">
+        <div class="result-face" aria-hidden="true">🌟</div>
+        <h3 id="resultTitle">Kamu hebat!</h3>
+        <p id="resultText"></p>
+        <div class="result-actions">
+          <button id="playAgainBtn" class="primary-btn">🔁 Main lagi</button>
+          <button class="primary-btn ghost" data-go="home">🏠 Beranda</button>
+        </div>
+      </div>
+    </section>
+    <!-- TEBAK-TEBAKAN -->
+    <section id="screen-riddles" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🤔</span>
+        <div>
+          <h2>Tebak-tebakan</h2>
+          <p id="riddleProgress">Soal 1 dari 8</p>
+        </div>
+      </div>
+
+      <div id="riddleBoard" class="quiz-board riddle-board">
+        <div id="riddleClue" class="riddle-clue" aria-hidden="true"></div>
+        <div class="quiz-stars" id="riddleStars" aria-label="Bintang"></div>
+        <button id="riddleRepeatBtn" class="listen-btn">🔊 Dengar lagi</button>
+        <p class="quiz-question" id="riddleQuestion">...</p>
+        <div id="riddleOptions" class="quiz-options"></div>
+        <p class="quiz-feedback" id="riddleFeedback" aria-live="polite"></p>
+      </div>
+
+      <div id="riddleResult" class="quiz-result hidden">
+        <div class="result-face" aria-hidden="true">🌟</div>
+        <h3 id="riddleResultTitle">Kamu hebat!</h3>
+        <p id="riddleResultText"></p>
+        <div class="result-actions">
+          <button id="riddleAgainBtn" class="primary-btn">🔁 Main lagi</button>
+          <button class="primary-btn ghost" data-go="home">🏠 Beranda</button>
+        </div>
+      </div>
+    </section>
+    <!-- PUZZLE -->
+    <section id="screen-puzzle" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">🧩</span>
+        <div>
+          <h2>Puzzle</h2>
+          <p>Sentuh dua keping. Tukar posisinya sampai gambar benar.</p>
+        </div>
+      </div>
+
+      <div id="puzzleChips" class="song-chips"></div>
+
+      <div class="puzzle-board">
+        <div class="puzzle-target">Susun gambar: <span id="puzzleTarget">🍎 Apel</span></div>
+        <div id="puzzleGrid" class="puzzle-grid"></div>
+        <p id="puzzleMessage" class="quiz-feedback" aria-live="polite"></p>
+        <button id="puzzleAgainBtn" class="listen-btn hidden">🔁 Puzzle lagi</button>
+      </div>
+    </section>
+    <!-- MARI KENALI HARAKAT -->
+    <section id="screen-harakat" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon arabic" aria-hidden="true">اَ</span>
+        <div>
+          <h2>Mari Kenali Harakat</h2>
+          <p>Pilih harakat. Lalu sentuh huruf hijaiyah.</p>
+        </div>
+      </div>
+
+      <div id="harakatChips" class="song-chips"></div>
+
+      <div class="harakat-board">
+        <div class="harakat-display">
+          <div id="harakatBig" class="harakat-big" lang="ar" dir="rtl">اَ</div>
+          <div class="harakat-info">
+            <div id="harakatLatin" class="harakat-latin">a</div>
+            <div id="harakatCaption" class="harakat-caption">Alif dengan fathah</div>
+          </div>
+          <button id="harakatSpeakBtn" class="listen-btn">🔊 Dengar lagi</button>
+        </div>
+        <div id="harakatGrid" class="harakat-grid"></div>
+      </div>
+    </section>
+    <!-- TULIS & BACA -->
+    <section id="screen-tulisbaca" class="screen">
+      <div class="screen-head">
+        <span class="screen-icon" aria-hidden="true">✍️</span>
+        <div>
+          <h2>Tulis &amp; Baca</h2>
+          <p>Tulis huruf dan kata. Lalu baca kalimat.</p>
+        </div>
+      </div>
+
+      <div id="tulisModeChips" class="song-chips">
+        <button type="button" class="song-chip tulis-mode active" data-mode="huruf">✍️ Menulis Huruf</button>
+        <button type="button" class="song-chip tulis-mode" data-mode="kata">✍️ Menulis Kata</button>
+        <button type="button" class="song-chip tulis-mode" data-mode="baca">📖 Membaca</button>
+      </div>
+
+      <div id="tulisBoard" class="tulis-board">
+        <div id="tulisChips" class="song-chips tulis-chips"></div>
+        <div id="traceBox" class="trace-box">
+          <span id="traceGuide" class="trace-guide" aria-hidden="true">A</span>
+          <canvas id="traceCanvas" class="trace-canvas" aria-label="Kertas untuk menulis"></canvas>
+        </div>
+        <div class="tulis-actions">
+          <button id="traceClearBtn" class="listen-btn ghost-btn" type="button">🧽 Hapus</button>
+          <button id="traceSpeakBtn" class="listen-btn" type="button">🔊 Dengar</button>
+        </div>
+      </div>
+
+      <div id="bacaBoard" class="baca-board hidden">
+        <div id="bacaList" class="baca-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- POPUP HURUF -->
+  <div id="letterModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detail huruf">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" aria-label="Tutup">✖</button>
+      <div id="modalLetter" class="modal-letter">A</div>
+      <div id="modalEmoji" class="modal-emoji">🍎</div>
+      <div id="modalWord" class="modal-word">Apel</div>
+      <button id="modalSpeak" class="listen-btn">🔊 Dengar lagi</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>ProyekJinan · Media Belajar Bahasa Indonesia untuk PAUD</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
